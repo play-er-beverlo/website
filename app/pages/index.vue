@@ -36,6 +36,14 @@ onMounted(() => {
 
 onBeforeUnmount(() => clearInterval(homePhotoTimer));
 
+const snookerDivisions = {
+  "Eerste afdeling": "Play-ER A, B en C",
+  "Derde afdeling": "Play-ER D",
+  "Vierde afdeling": "Play-ER E en F",
+  "Vijfde afdeling": "Play-ER G en H",
+  "Zaterdagreeks": "Play-ER I",
+};
+
 const photos = [
   { src: "/images/photos/zithoek-bar.jpg", alt: "Zithoek met muurschildering en bar" },
   { src: "/images/photos/snooker-darts.jpg", alt: "Snookertafels en dartsbanen" },
@@ -280,13 +288,55 @@ useSeoMeta({
       <img :src="item.src" :alt="item.alt" loading="lazy" class="w-full aspect-[3/2] object-cover" />
     </u-carousel>
   </section>
-  <!-- TODO: Add clubs -->
-  <!-- <section id="clubs" class="w-full shadow-lg">
-      <div class="mx-auto max-w-6xl px-6 py-20 flex flex-col gap-10">
-        <h1>CLUBS</h1>
-        <p>TODO: Clubs overview</p>
+  <section id="clubs" aria-labelledby="clubs-title" class="w-full shadow-lg">
+    <div class="mx-auto max-w-6xl px-8 py-20 flex flex-col gap-8">
+      <h1 id="clubs-title">CLUBS</h1>
+      <div class="grid gap-8 md:grid-cols-2 md:gap-x-16">
+        <div class="md:row-span-2">
+          <h2>Snooker Play-ER</h2>
+          <p class="mt-3">
+            Onze clubavond is momenteel op zondagavond vanaf <strong>17 uur</strong>.
+            Rond <strong>18 uur</strong> spelen we een toernooi met wie er is.
+          </p>
+          <p class="mt-3">Onze 9 ploegen spelen interclub bij Snooker Limburg in het seizoen 2026–2027.</p>
+          <dl class="my-4 divide-y divide-neutral-200 border-y border-neutral-200">
+            <div
+              v-for="(teams, division) in snookerDivisions"
+              :key="division"
+              class="flex flex-wrap justify-between gap-x-4 py-2"
+            >
+              <dt>{{ division }}</dt>
+              <dd class="font-medium">{{ teams }}</dd>
+            </div>
+          </dl>
+          <a
+            href="https://www.snookerlimburg.be/index.php?Itemid=102&amp;id=1&amp;option=com_content&amp;view=article"
+            class="font-medium underline underline-offset-4"
+          >Bekijk de uitslagen bij Snooker Limburg</a>
+        </div>
+        <div>
+          <h2>Darts Play-ER</h2>
+          <p class="mt-3">Onze dartsploeg speelt in de eerste afdeling van Mijn Darts.</p>
+          <a
+            href="https://mijndarts.be/competitie"
+            class="mt-4 inline-block font-medium underline underline-offset-4"
+          >Bekijk de competitie bij Mijn Darts</a>
+          <p class="mt-8">Er is ook nog plaats voor nieuwe dartsploegen. Interesse?</p>
+        </div>
+        <div>
+          <h2>Golfbiljart Play-ER?</h2>
+          <p class="mt-3">
+            Play-ER heeft nog geen golfbiljartclub. Wil je hier competitie komen spelen?
+            Laat het ons weten!
+          </p>
+        </div>
       </div>
-    </section> -->
+      <p class="border-t border-neutral-200 pt-6">
+        Zin om mee te spelen? Bel Play-ER op
+        <a class="whitespace-nowrap font-medium underline underline-offset-4" href="tel:+32469649875">+32 469 64 98 75</a>.
+      </p>
+    </div>
+  </section>
 </template>
 
 <style scoped>
