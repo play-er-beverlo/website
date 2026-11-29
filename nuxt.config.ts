@@ -74,11 +74,18 @@ export default defineNuxtConfig({
       type: "LocalBusiness",
       "@type": "SportsActivityLocation",
       name: "Play-ER",
+      description: "Bij Play-ER in Beverlo (Beringen, Limburg) kun je snookeren, darten, poolen, golfbiljart en tafelvoetbal spelen.",
       address: {
         streetAddress: "Beverlo-Dorp 14",
         postalCode: "3581",
         addressLocality: "Beringen",
+        addressRegion: "Limburg",
         addressCountry: "BE",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 51.0879745,
+        longitude: 5.2218059,
       },
       telephone: "+32469649875",
       email: "info@play-er.be",
