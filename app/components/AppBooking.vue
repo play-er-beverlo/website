@@ -224,11 +224,13 @@ const columns = computed<BookingColumn[]>(() =>
 const hasFreeSlots = computed(() => columns.value.some((column) => column.slotStarts.length > 0));
 
 // A fully booked day still says when the venue is open, for whoever wants to drop by anyway.
+const dayOpeningHour = computed(() =>
+  openingHour(date.value.toDate(getLocalTimeZone()).getDay())
+);
+
 const noSlotsMessage = computed(() => {
   if (!isToday.value) {
-    const opening = openingHour(date.value.toDate(getLocalTimeZone()).getDay());
-
-    return `Er zijn op deze dag geen vrije tijdsloten meer, maar we zijn wel open van ${opening}:00 tot ${closingHour}:00.`;
+    return `Er zijn op deze dag geen vrije tijdsloten meer, maar we zijn wel open van ${dayOpeningHour.value}:00 tot ${closingHour}:00.`;
   }
 
   // The hour in the venue's time zone.
@@ -530,6 +532,7 @@ onMounted(async () => {
           :loading="slotsPending"
           :failed="slotsFailed"
           :empty-message="noSlotsMessage"
+          :opening-hour="dayOpeningHour"
           @retry="fetchSlots()"
         />
         <!-- Always mounted, so screen readers announce the first selection too. -->

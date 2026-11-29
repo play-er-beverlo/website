@@ -66,24 +66,46 @@ describe("rowTimes", () => {
 
   it("is empty when nothing is free", () => {
     expect(rowTimes([new Set(), new Set()])).toEqual([]);
-    expect(rowTimes([new Set(), new Set()], 23)).toEqual([]);
+    expect(rowTimes([new Set(), new Set()], hours)).toEqual([]);
   });
 
-  it("runs on until closing time in the venue's time zone", () => {
-    // last free block 15:45Z = 16:45 in Beverlo; closing at 23:00 there = 22:00Z
-    const rows = rowTimes([freeBlocks([t("15:00")]), freeBlocks([t("14:00")])], 23);
-    expect(rows[0]).toBe(ms("14:00"));
+  // 13:00-23:00 in Beverlo = 12:00Z-22:00Z
+  const hours = { opening: 13, closing: 23 };
+
+  it("runs from opening until closing time in the venue's time zone", () => {
+    // free 14:00Z-15:45Z = 15:00-16:45 in Beverlo
+    const rows = rowTimes([freeBlocks([t("15:00")]), freeBlocks([t("14:00")])], hours);
+    expect(rows[0]).toBe(ms("12:00"));
     expect(rows.at(-1)).toBe(ms("21:45"));
-    expect(rows).toHaveLength(32);
+    expect(rows).toHaveLength(40);
   });
 
-  it("ends at the last free block when that already reaches closing time", () => {
-    const rows = rowTimes([freeBlocks([t("21:00")])], 23);
+  it("starts and ends at the free blocks when they already reach opening and closing", () => {
+    const rows = rowTimes([freeBlocks([t("12:00"), t("21:00")])], hours);
+    expect(rows[0]).toBe(ms("12:00"));
     expect(rows.at(-1)).toBe(ms("21:45"));
   });
 
-  it("does not cut off free blocks after closing time", () => {
-    const rows = rowTimes([freeBlocks([t("21:30")])], 23);
+  it("skips the blocks before the first free one that have already started", () => {
+    // free from 16:00Z; at 14:05Z the 14:00Z block has started, so the rows begin at 14:15Z
+    const free = [freeBlocks([t("16:00")])];
+    expect(rowTimes(free, hours, ms("14:00") + 5 * 60000)[0]).toBe(ms("14:15"));
+    expect(rowTimes(free, hours, ms("14:15"))[0]).toBe(ms("14:15"));
+  });
+
+  it("still starts at opening time on a day that has not started yet", () => {
+    const free = [freeBlocks([t("16:00")])];
+    expect(rowTimes(free, hours, ms("09:00"))[0]).toBe(ms("12:00"));
+  });
+
+  it("never starts after the first free block", () => {
+    const free = [freeBlocks([t("16:00")])];
+    expect(rowTimes(free, hours, ms("18:00"))[0]).toBe(ms("16:00"));
+  });
+
+  it("does not cut off free blocks before opening or after closing time", () => {
+    const rows = rowTimes([freeBlocks([t("11:30"), t("21:30")])], hours);
+    expect(rows[0]).toBe(ms("11:30"));
     expect(rows.at(-1)).toBe(ms("22:15"));
   });
 });
