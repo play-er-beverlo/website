@@ -93,11 +93,8 @@ useSeoMeta({
     <div class="mx-auto max-w-6xl px-8 py-20">
       <div class="mx-auto flex max-w-xl flex-col gap-8">
         <h1>RESERVEREN</h1>
+        <p>Een avondje poolen met vrienden of een teambuilding met je collega’s?</p>
         <app-booking />
-        <p>
-          Een avondje poolen met vrienden of een teambuilding met je collega’s?
-          <a href="#contact" class="underline">Contacteer ons voor een groepsreservatie.</a>
-        </p>
       </div>
     </div>
   </section>
