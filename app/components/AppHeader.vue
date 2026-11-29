@@ -25,6 +25,7 @@ const homeHref = computed(() => (props.base ? props.base : "#"));
         <a :href="`${base}#contact`" class="px-2 py-4 lg:px-4">CONTACT</a>
         <a :href="`${base}#virtuele-tour`" class="px-2 py-4 lg:px-4">360°</a>
         <a :href="`${base}#games`" class="px-2 py-4 lg:px-4">GAMES</a>
+        <a :href="`${base}#clubs`" class="px-2 py-4 lg:px-4">CLUBS</a>
       </nav>
       <div class="social-media flex items-center gap-6">
         <!-- TODO: Better FB url? -->
