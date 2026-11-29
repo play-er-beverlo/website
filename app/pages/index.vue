@@ -52,7 +52,7 @@ const photos = [
 ];
 
 useSeoMeta({
-  title: "Snooker, darts, pool & games in Beverlo (Beringen, Limburg)",
+  title: "Snooker, Darts, Pool & Games in Beverlo (Beringen, Limburg)",
   keywords: "Play-ER, Beverlo, Beringen, Snooker, Darts, Pool, Golfbiljart, Tafelvoetbal, Kicker, Kaarten, poolen in Limburg, indoor activiteiten Limburg, teambuilding Limburg",
   description: "Kom snookeren, darten of poolen bij Play-ER in Beverlo (Beringen, Limburg). Speel ook kicker (tafelvoetbal) of golfbiljart. Reserveer of plan je teambuilding.",
   ogImage: new URL("/images/photos/snooker-darts.jpg", useSiteConfig().url).href,
@@ -93,7 +93,7 @@ useSeoMeta({
     <div class="mx-auto max-w-6xl px-8 py-20">
       <div class="mx-auto flex max-w-xl flex-col gap-8">
         <h1>RESERVEREN</h1>
-        <p>Een avondje poolen met vrienden of een teambuilding met je collega’s?</p>
+        <p>Een avondje snookeren, darten, poolen, ... met vrienden of een teambuilding met je collega's?</p>
         <app-booking />
       </div>
     </div>
