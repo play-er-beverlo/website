@@ -73,6 +73,7 @@ export default defineNuxtConfig({
     identity: {
       type: "LocalBusiness",
       "@type": "SportsActivityLocation",
+      name: "Play-ER",
       address: {
         streetAddress: "Beverlo-Dorp 14",
         postalCode: "3581",
