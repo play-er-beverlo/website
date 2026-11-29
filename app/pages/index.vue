@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// const route = useRoute();
 const { showEvents } = useAppConfig();
 
 // The Google Maps embed captures scroll-wheel input for zoom, which hijacks
@@ -52,19 +51,13 @@ const photos = [
   { src: "/images/photos/snooker-vooraanzicht.jpg", alt: "Snookertafels, vooraanzicht" },
 ];
 
-useHead({
-  meta: [
-    {
-      name: "description",
-      content:
-        "Heb je zin om te darten, snookeren, poolen, golfbiljarten, tafelvoetballen, ... of wil je gezellig een kaartje komen leggen, wat lekkers drinken en/of een babbeltje komen slaan: we hopen spoedig uw gastheer te zijn in Beverlo centrum!",
-    },
-    {
-      name: "keywords",
-      content:
-        "Play-ER, Beverlo, Beringen, Snooker, Darts, Pool, Golfbiljart, Tafelvoetbal, Kicker, Kaarten",
-    },
-  ],
+useSeoMeta({
+  title: "Snooker, pool en darts in Beverlo (Beringen)",
+  description: "Reserveer een snookertafel, pooltafel of dartsbaan bij Play-ER in Beverlo (Beringen). Je kan er ook golfbiljart en tafelvoetbal spelen. Bekijk de openingsuren.",
+  ogImage: new URL("/images/photos/snooker-darts.jpg", useSiteConfig().url).href,
+  ogImageAlt: "Snookertafels en dartsbanen bij Play-ER in Beverlo",
+  ogImageWidth: 1600,
+  ogImageHeight: 739,
 });
 </script>
 

@@ -6,6 +6,11 @@ export default defineNuxtConfig({
       },
     },
   },
+  app: {
+    head: {
+      titleTemplate: "%siteName %separator %s",
+    },
+  },
   compatibilityDate: "2026-05-03",
   css: ["~/assets/css/main.css"],
   fonts: {
@@ -64,12 +69,36 @@ export default defineNuxtConfig({
     stripeSecretApiKey: "", // NUXT_STRIPE_SECRET_API_KEY
     stripeWebhookSecret: "", // NUXT_STRIPE_WEBHOOK_SECRET
   },
+  schemaOrg: {
+    identity: {
+      type: "LocalBusiness",
+      "@type": "SportsActivityLocation",
+      address: {
+        streetAddress: "Beverlo-Dorp 14",
+        postalCode: "3581",
+        addressLocality: "Beringen",
+        addressCountry: "BE",
+      },
+      telephone: "+32469649875",
+      email: "info@play-er.be",
+      image: "/images/photos/snooker-darts.jpg",
+      logo: "/web-app-manifest-512x512.png",
+      sameAs: [
+        "https://www.facebook.com/profile.php?id=61578975490198",
+        "https://www.instagram.com/player_beverlo",
+      ],
+    },
+  },
   site: {
-    defaultLocale: "nl",
+    defaultLocale: "nl-BE",
     name: "Play-ER",
     url: "https://www.play-er.be",
   },
   sitemap: {
+    exclude: [
+      "/2026/6-reds-summer-cup/wedstrijdblad/**",
+      "/2026/6-reds-summer-cup/uitschrijven/**",
+    ],
     zeroRuntime: true,
   },
   ui: {
