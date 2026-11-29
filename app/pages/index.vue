@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { showEvents } = useAppConfig();
-
 // The Google Maps embed captures scroll-wheel input for zoom, which hijacks
 // page scrolling. Gate it behind a click so the page scrolls normally until
 // the visitor explicitly wants to interact with the tour.
@@ -98,12 +96,12 @@ useSeoMeta({
       </div>
     </div>
   </section>
-  <section v-if="showEvents" id="events" class="w-full shadow-lg">
+  <section id="events" class="w-full shadow-lg">
     <div class="mx-auto max-w-6xl px-8 py-20 flex flex-col gap-8">
       <h1>EVENTS</h1>
       <div class="grid grid-cols-1 gap-8">
         <nuxt-link
-          to="/2026/6-reds-summer-cup"
+          to="/2026/6-reds-summer-cup#resultaten"
           class="event-card group flex flex-col md:flex-row gap-8 border-4 border-gray-700 p-8 text-white"
         >
           <div class="flex items-center justify-center md:basis-2/5">
@@ -129,7 +127,7 @@ useSeoMeta({
             <span
               class="mt-auto inline-flex w-fit items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-medium text-white transition group-hover:bg-blue-600"
             >
-              Meer info &amp; inschrijven
+              Bekijk de uitslagen
               <u-icon name="i-lucide-arrow-right" class="transition group-hover:translate-x-0.5" />
             </span>
           </div>
