@@ -222,8 +222,9 @@ useSeoMeta({
           <img src="/images/games/darts.png" alt="Darts afbeelding" />
           <h2>DARTS</h2>
           <p>
-            Speel zoals het hoort: op onze 8 vaste dartsblokken, met echte pijlen. Ideaal voor een
-            stevig duel met vrienden of een gezellige mini-competitie.
+            Speel zoals het hoort: op onze 8 vaste dartsblokken, met echte pijlen. Je kan bij ons
+            ook spelen op 1 Scolia-dartsbaan met AI. Ideaal voor een stevig duel met vrienden of
+            een gezellige mini-competitie.
           </p>
         </div>
         <div class="flex flex-col gap-4">
