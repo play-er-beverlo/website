@@ -37,10 +37,10 @@ onMounted(() => {
 onBeforeUnmount(() => clearInterval(homePhotoTimer));
 
 const snookerDivisions = {
-  "Eerste afdeling": "A, B en C",
-  "Derde afdeling": "D",
-  "Vierde afdeling": "E en F",
-  "Vijfde afdeling": "G en H",
+  "1ste afdeling": "A, B en C",
+  "3de afdeling": "D",
+  "4de afdeling": "E en F",
+  "5de afdeling": "G en H",
   "Zaterdagreeks": "I",
 };
 
