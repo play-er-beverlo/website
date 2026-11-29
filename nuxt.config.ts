@@ -73,6 +73,7 @@ export default defineNuxtConfig({
     identity: {
       type: "LocalBusiness",
       "@type": "SportsActivityLocation",
+      name: "Play-ER",
       description: "Bij Play-ER in Beverlo (Beringen, Limburg) kun je snookeren, darten, poolen, golfbiljart en tafelvoetbal spelen.",
       address: {
         streetAddress: "Beverlo-Dorp 14",

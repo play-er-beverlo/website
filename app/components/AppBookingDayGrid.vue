@@ -27,6 +27,8 @@ const props = defineProps<{
   failed: boolean;
   // Shown instead of the grid when no table has a free block left.
   emptyMessage: string;
+  // Opening time of the shown day, as the hour in the venue's time zone.
+  openingHour: number;
 }>();
 
 defineEmits<{ retry: [] }>();
@@ -39,7 +41,14 @@ const freeByLocation = computed(
   () => new Map(props.columns.map((column) => [column.location, freeBlocks(column.slotStarts)]))
 );
 
-const rows = computed(() => rowTimes([...freeByLocation.value.values()], closingHour));
+// Read when the slots change, which is often enough: every date change and booking reloads them.
+const rows = computed(() =>
+  rowTimes(
+    [...freeByLocation.value.values()],
+    { opening: props.openingHour, closing: closingHour },
+    Date.now()
+  )
+);
 
 const endTime = computed(() => (rows.value.at(-1) ?? 0) + BLOCK_MS);
 

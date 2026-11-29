@@ -19,25 +19,46 @@ export function freeBlocks(slotStarts: Date[]): Set<number> {
   return free;
 }
 
+/** Minutes since midnight in the venue's time zone. */
+const minutesOfDay = (time: number) => {
+  const [hours, minutes] = formatTime(time).split(":").map(Number) as [number, number];
+
+  return hours * 60 + minutes;
+};
+
 /**
- * Block starts from the earliest free block across all tables until closing time, so the blocks
- * after the last free one show as occupied instead of the day seeming to end early.
- * `closingHour` is the hour in the venue's time zone; without it the rows end at the last free
- * block.
+ * Block starts from opening until closing time, so the blocks before the first and after the
+ * last free one show as occupied instead of the day seeming to start late or end early.
+ * `hours` holds both as hours in the venue's time zone; without it the rows run from the first
+ * to the last free block. Empty when no table has a free block.
+ *
+ * With `now`, the rows skip the blocks before opening that have already started: on the day
+ * itself the hours that are over say nothing about availability.
  */
-export function rowTimes(columns: Set<number>[], closingHour?: number): number[] {
+export function rowTimes(
+  columns: Set<number>[],
+  hours?: { opening: number; closing: number },
+  now?: number
+): number[] {
   const all = columns.flatMap((column) => [...column]);
 
   if (all.length === 0) {
     return [];
   }
 
-  const first = Math.min(...all);
+  let first = Math.min(...all);
   let last = Math.max(...all);
 
-  if (closingHour !== undefined) {
-    const [hours, minutes] = formatTime(last).split(":").map(Number) as [number, number];
-    const untilLastBlock = closingHour * 60 - BLOCK_MINUTES - (hours * 60 + minutes);
+  if (hours) {
+    const sinceOpening = minutesOfDay(first) - hours.opening * 60;
+    const untilLastBlock = hours.closing * 60 - BLOCK_MINUTES - minutesOfDay(last);
+
+    if (sinceOpening > 0) {
+      const opening = first - sinceOpening * 60 * 1000;
+      const nextBlock = now === undefined ? opening : Math.ceil(now / BLOCK_MS) * BLOCK_MS;
+
+      first = Math.min(first, Math.max(opening, nextBlock));
+    }
 
     if (untilLastBlock > 0) {
       last += untilLastBlock * 60 * 1000;
