@@ -53,6 +53,7 @@ const photos = [
 
 useSeoMeta({
   title: "Snooker, pool en darts in Beverlo (Beringen)",
+  keywords: "Play-ER, Beverlo, Beringen, Snooker, Darts, Pool, Golfbiljart, Tafelvoetbal, Kicker, Kaarten",
   description: "Reserveer een snookertafel, pooltafel of dartsbaan bij Play-ER in Beverlo (Beringen). Je kan er ook golfbiljart en tafelvoetbal spelen. Bekijk de openingsuren.",
   ogImage: new URL("/images/photos/snooker-darts.jpg", useSiteConfig().url).href,
   ogImageAlt: "Snookertafels en dartsbanen bij Play-ER in Beverlo",
