@@ -10,7 +10,11 @@ import { areRegistrationsOpen } from "#shared/sixRedsSummerCup2026/capacity";
 useSeoMeta({
   title: "6 Reds SummER Cup 2026",
   description:
-    "Recreatieve zomercompetitie in 6 Reds snookerformat bij Play-ER in Beverlo. Bekijk het reglement en schrijf je in voor een speeldag.",
+    "Bekijk de uitslagen van de 6 Reds SummER Cup 2026 bij Play-ER in Beverlo, met de eindranking, hoogste breaks en resultaten per speeldag van het snookertoernooi.",
+  ogImage: new URL("/images/photos/snooker-vooraanzicht.jpg", useSiteConfig().url).href,
+  ogImageAlt: "De snookertafels van Play-ER, waar de 6 Reds SummER Cup werd gespeeld",
+  ogImageWidth: 2000,
+  ogImageHeight: 924,
 });
 
 const showMoreInfo = ref(false);

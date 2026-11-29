@@ -1,7 +1,4 @@
 <script setup lang="ts">
-// const route = useRoute();
-const { showEvents } = useAppConfig();
-
 // The Google Maps embed captures scroll-wheel input for zoom, which hijacks
 // page scrolling. Gate it behind a click so the page scrolls normally until
 // the visitor explicitly wants to interact with the tour.
@@ -52,19 +49,14 @@ const photos = [
   { src: "/images/photos/snooker-vooraanzicht.jpg", alt: "Snookertafels, vooraanzicht" },
 ];
 
-useHead({
-  meta: [
-    {
-      name: "description",
-      content:
-        "Heb je zin om te darten, snookeren, poolen, golfbiljarten, tafelvoetballen, ... of wil je gezellig een kaartje komen leggen, wat lekkers drinken en/of een babbeltje komen slaan: we hopen spoedig uw gastheer te zijn in Beverlo centrum!",
-    },
-    {
-      name: "keywords",
-      content:
-        "Play-ER, Beverlo, Beringen, Snooker, Darts, Pool, Golfbiljart, Tafelvoetbal, Kicker, Kaarten",
-    },
-  ],
+useSeoMeta({
+  title: "Snooker, Darts, Pool & Games in Beverlo (Beringen, Limburg)",
+  keywords: "Play-ER, Beverlo, Beringen, Snooker, Darts, Pool, Golfbiljart, Tafelvoetbal, Kicker, Kaarten, poolen in Limburg, indoor activiteiten Limburg, teambuilding Limburg",
+  description: "Kom snookeren, darten of poolen bij Play-ER in Beverlo (Beringen, Limburg). Speel ook kicker (tafelvoetbal) of golfbiljart. Reserveer of plan je teambuilding.",
+  ogImage: new URL("/images/photos/snooker-darts.jpg", useSiteConfig().url).href,
+  ogImageAlt: "Snookertafels en dartsbanen bij Play-ER in Beverlo",
+  ogImageWidth: 1600,
+  ogImageHeight: 739,
 });
 </script>
 
@@ -99,16 +91,17 @@ useHead({
     <div class="mx-auto max-w-6xl px-8 py-20">
       <div class="mx-auto flex max-w-xl flex-col gap-8">
         <h1>RESERVEREN</h1>
+        <p>Een avondje snookeren, darten, poolen, ... met vrienden of een teambuilding met je collega's?</p>
         <app-booking />
       </div>
     </div>
   </section>
-  <section v-if="showEvents" id="events" class="w-full shadow-lg">
+  <section id="events" class="w-full shadow-lg">
     <div class="mx-auto max-w-6xl px-8 py-20 flex flex-col gap-8">
       <h1>EVENTS</h1>
       <div class="grid grid-cols-1 gap-8">
         <nuxt-link
-          to="/2026/6-reds-summer-cup"
+          to="/2026/6-reds-summer-cup#resultaten"
           class="event-card group flex flex-col md:flex-row gap-8 border-4 border-gray-700 p-8 text-white"
         >
           <div class="flex items-center justify-center md:basis-2/5">
@@ -134,7 +127,7 @@ useHead({
             <span
               class="mt-auto inline-flex w-fit items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-medium text-white transition group-hover:bg-blue-600"
             >
-              Meer info &amp; inschrijven
+              Bekijk de uitslagen
               <u-icon name="i-lucide-arrow-right" class="transition group-hover:translate-x-0.5" />
             </span>
           </div>
