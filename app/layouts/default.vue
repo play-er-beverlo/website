@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script setup>
 // Midnight in Belgium at the end of 1 January.
 const holidayBannerEndsAt = Date.parse("2027-01-02T00:00:00+01:00");
 const showHolidayBanner = useState("holiday-banner-visible", () => Date.now() < holidayBannerEndsAt);
-let holidayBannerTimeout: ReturnType<typeof setTimeout>;
+let holidayBannerTimeout;
 
 onMounted(() => {
   const remaining = holidayBannerEndsAt - Date.now();
