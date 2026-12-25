@@ -62,6 +62,10 @@ function choose(choice) {
         <template v-if="consent === 'accepted'">Je staat dit momenteel toe.</template>
         <template v-else-if="consent === 'declined'">Je hebt dit geweigerd.</template>
         <template v-else>Je kunt je keuze later wijzigen onderaan de pagina.</template>
+        Lees ons
+        <nuxt-link to="/cookiebeleid" class="underline underline-offset-2">cookiebeleid</nuxt-link>
+        en
+        <nuxt-link to="/privacybeleid" class="underline underline-offset-2">privacybeleid</nuxt-link>.
       </p>
       <div class="mt-4 grid grid-cols-2 gap-2.5">
         <button type="button" class="consent-choice" @click="choose('declined')">Weigeren</button>

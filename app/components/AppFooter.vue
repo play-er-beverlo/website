@@ -8,7 +8,11 @@
       <div class="copyright">
         &copy; {{ new Date().getFullYear() }} Play-ER. Alle rechten voorbehouden.
       </div>
-      <analytics-consent />
+      <div class="flex flex-wrap items-center justify-center gap-x-6 print:hidden">
+        <nuxt-link to="/privacybeleid" class="inline-flex min-h-11 items-center">Privacybeleid</nuxt-link>
+        <nuxt-link to="/cookiebeleid" class="inline-flex min-h-11 items-center">Cookiebeleid</nuxt-link>
+        <analytics-consent />
+      </div>
       <div class="website-by">
         Website door
         <a href="https://steffbeckers.com/nl" target="_blank" rel="noopener noreferrer"
